@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PrismicRichText } from "@prismicio/react";
+import type { RichTextField } from "@prismicio/client";
+import { PrismicRichText, PrismicText } from "@prismicio/react";
 import { createClient } from "@/src/prismicio";
 
 type ArticlePageProps = {
@@ -45,11 +46,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const titleContent =
+  const titleContent: string | RichTextField =
     typeof article.data.title === "string"
       ? article.data.title
       : Array.isArray(article.data.title)
-      ? article.data.title
+      ? (article.data.title as RichTextField)
       : "Untitled";
 
   return (
