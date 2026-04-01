@@ -31,12 +31,23 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const client = createClient();
   let article = null;
 
+  // Load the specific article for this page
   if (slug) {
     article = await client.getByUID("article", slug).catch((err) => {
       console.log("ArticlePage: fetch error for slug", slug, err);
       return null;
     });
   }
+
+  // Load all article documents (multiple docs in repo)
+  const allArticles = await client.getAllByType("article", {
+    fetch: ["article.uid", "article.title"],
+  });
+  console.log("ArticlePage: all articles count =", allArticles.length);
+  console.log(
+    "ArticlePage: all articles uids =",
+    allArticles.map((item) => item.uid)
+  );
 
   console.log("ArticlePage: article fetched =", !!article);
   console.log("ArticlePage: title field =", article?.data?.title);
